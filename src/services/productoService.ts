@@ -1,5 +1,6 @@
 import { addDoc, collection, getDocs, updateDoc, deleteDoc, doc,
-    query, where, orderBy, onSnapshot
+    query, where, orderBy, onSnapshot, limit, startAfter,
+    type DocumentData
 } from "firebase/firestore";
 import { db } from "../firebase";
 
@@ -72,4 +73,47 @@ export const suscribirProductos = (
 
     callback(productos);
   });
+};
+
+export const obtenerPrimeraPagina = async () => {
+  const consulta = query(
+    productosRef,
+    orderBy("nombre"),
+    limit(5)
+  );
+
+  const snapshot = await getDocs(consulta);
+
+  return {
+    productos: snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    })) as Producto[],
+
+    ultimoDocumento:
+      snapshot.docs[snapshot.docs.length - 1],
+  };
+};
+
+export const obtenerSiguientePagina = async (
+  ultimoDocumento: DocumentData
+) => {
+  const consulta = query(
+    productosRef,
+    orderBy("nombre"),
+    startAfter(ultimoDocumento),
+    limit(5)
+  );
+
+  const snapshot = await getDocs(consulta);
+
+  return {
+    productos: snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    })) as Producto[],
+
+    ultimoDocumento:
+      snapshot.docs[snapshot.docs.length - 1],
+  };
 };

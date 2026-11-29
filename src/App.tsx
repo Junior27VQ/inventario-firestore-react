@@ -1,6 +1,7 @@
 import './App.css'
 import ProductoForm from './components/ProductoForm'
 import ProductoList from './components/ProductoList'
+import PaginacionProductos from './components/PaginacionProductos'
 
 function App() {
 
@@ -8,6 +9,7 @@ function App() {
     <>
       <ProductoForm />
       <ProductoList />
+      <PaginacionProductos />
     </>
   )
 }

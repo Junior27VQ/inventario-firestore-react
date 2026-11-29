@@ -1,0 +1,84 @@
+.paginacion-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.paginacion-container h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #1f2937;
+}
+
+.paginacion-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(280px, 1fr)
+  );
+  gap: 1.5rem;
+}
+
+.paginacion-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.paginacion-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.paginacion-card h3 {
+  color: #2563eb;
+  margin-bottom: 1rem;
+}
+
+.paginacion-card p {
+  margin-bottom: 0.5rem;
+  color: #374151;
+}
+
+.paginacion-botones {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.paginacion-botones button {
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+  );
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.paginacion-botones button:hover {
+  transform: translateY(-2px);
+}
+
+.paginacion-botones button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .paginacion-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .paginacion-botones button {
+    width: 100%;
+  }
+}
