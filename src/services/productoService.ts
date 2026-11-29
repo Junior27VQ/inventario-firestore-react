@@ -1,4 +1,6 @@
-import { addDoc, collection, getDocs, updateDoc, deleteDoc, doc} from "firebase/firestore";
+import { addDoc, collection, getDocs, updateDoc, deleteDoc, doc,
+    query, where, orderBy
+} from "firebase/firestore";
 import { db } from "../firebase";
 
 const productosRef = collection(db, "productos");
@@ -41,4 +43,20 @@ export const eliminarProducto = async (id: string) => {
   const productoDoc = doc(db, "productos", id);
 
   return await deleteDoc(productoDoc);
+};
+
+export const obtenerProductosFiltrados = async () => {
+  const consulta = query(
+    productosRef,
+    where("categoria", "==", "Tecnologia"),
+    where("stock", ">", 5),
+    orderBy("stock", "desc")
+  );
+
+  const snapshot = await getDocs(consulta);
+
+  return snapshot.docs.map((doc) => ({
+    id: doc.id,
+    ...doc.data(),
+  }));
 };
