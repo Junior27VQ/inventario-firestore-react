@@ -1,5 +1,5 @@
 import { addDoc, collection, getDocs, updateDoc, deleteDoc, doc,
-    query, where, orderBy
+    query, where, orderBy, onSnapshot
 } from "firebase/firestore";
 import { db } from "../firebase";
 
@@ -59,4 +59,17 @@ export const obtenerProductosFiltrados = async () => {
     id: doc.id,
     ...doc.data(),
   }));
+};
+
+export const suscribirProductos = (
+  callback: (productos: Producto[]) => void
+) => {
+  return onSnapshot(productosRef, (snapshot) => {
+    const productos = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    })) as Producto[];
+
+    callback(productos);
+  });
 };

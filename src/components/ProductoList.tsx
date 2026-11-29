@@ -1,35 +1,32 @@
 import { useEffect, useState } from "react";
 import {
-  obtenerProductos,
+  suscribirProductos,
+  obtenerProductosFiltrados,
   eliminarProducto,
   actualizarProducto,
+  type Producto,
 } from "../services/productoService";
 
 import "../styles/ProductoList.css";
 
-interface Producto {
-  id: string;
-  nombre: string;
-  categoria: string;
-  precio: number;
-  stock: number;
-  proveedor: {
-    nombre: string;
-    ciudad: string;
-  };
-}
-
 const ProductoList = () => {
   const [productos, setProductos] = useState<Producto[]>([]);
+  const [modoFiltro, setModoFiltro] = useState(false);
 
-  const cargarProductos = async () => {
-    const data = await obtenerProductos();
-    setProductos(data as Producto[]);
-  };
+  useEffect(() => {
+    const unsubscribe = suscribirProductos(
+      (productosActualizados) => {
+        if (!modoFiltro) {
+          setProductos(productosActualizados);
+        }
+      }
+    );
+
+    return () => unsubscribe();
+  }, [modoFiltro]);
 
   const handleEliminar = async (id: string) => {
     await eliminarProducto(id);
-    cargarProductos();
   };
 
   const handleIncrementarStock = async (
@@ -39,21 +36,44 @@ const ProductoList = () => {
     await actualizarProducto(id, {
       stock: stockActual + 1,
     });
-
-    cargarProductos();
   };
 
-  useEffect(() => {
-    const iniciar = async () => {
-      await cargarProductos();
-    };
+  const handleFiltrar = async () => {
+    const data = await obtenerProductosFiltrados();
+    setProductos(data as Producto[]);
+    setModoFiltro(true);
+  };
 
-    iniciar();
-  }, []);
+  const handleMostrarTodos = () => {
+    setModoFiltro(false);
+  };
 
   return (
     <div className="productos-container">
       <h2>Lista de Productos</h2>
+
+      <div
+        style={{
+          display: "flex",
+          gap: "10px",
+          justifyContent: "center",
+          marginBottom: "20px",
+        }}
+      >
+        <button
+          className="btn-editar"
+          onClick={handleFiltrar}
+        >
+          Filtrar Tecnología
+        </button>
+
+        <button
+          className="btn-eliminar"
+          onClick={handleMostrarTodos}
+        >
+          Mostrar Todos
+        </button>
+      </div>
 
       <div className="productos-grid">
         {productos.map((producto) => (
@@ -93,7 +113,7 @@ const ProductoList = () => {
                 className="btn-editar"
                 onClick={() =>
                   handleIncrementarStock(
-                    producto.id,
+                    producto.id!,
                     producto.stock
                   )
                 }
@@ -104,7 +124,7 @@ const ProductoList = () => {
               <button
                 className="btn-eliminar"
                 onClick={() =>
-                  handleEliminar(producto.id)
+                  handleEliminar(producto.id!)
                 }
               >
                 Eliminar
