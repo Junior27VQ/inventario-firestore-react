@@ -1,0 +1,40 @@
+import { addDoc, collection, getDocs, updateDoc, deleteDoc, doc} from "firebase/firestore";
+import { db } from "../firebase";
+
+const productosRef = collection(db, "productos");
+
+export interface Producto {
+  id?: string;
+  nombre: string;
+  categoria: string;
+  precio: number;
+  stock: number;
+}
+
+export const crearProducto = async (producto: Producto) => {
+  return await addDoc(productosRef, producto);
+};
+
+export const obtenerProductos = async () => {
+  const snapshot = await getDocs(productosRef);
+
+  return snapshot.docs.map((doc) => ({
+    id: doc.id,
+    ...doc.data(),
+  }));
+};
+
+export const actualizarProducto = async (
+  id: string,
+  producto: Partial<Producto>
+) => {
+  const productoDoc = doc(db, "productos", id);
+
+  return await updateDoc(productoDoc, producto);
+};
+
+export const eliminarProducto = async (id: string) => {
+  const productoDoc = doc(db, "productos", id);
+
+  return await deleteDoc(productoDoc);
+};
