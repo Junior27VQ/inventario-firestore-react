@@ -7,6 +7,8 @@ const ProductoForm = () => {
   const [categoria, setCategoria] = useState("");
   const [precio, setPrecio] = useState("");
   const [stock, setStock] = useState("");
+  const [proveedorNombre, setProveedorNombre] = useState("");
+  const [proveedorCiudad, setProveedorCiudad] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -16,6 +18,10 @@ const ProductoForm = () => {
       categoria,
       precio: Number(precio),
       stock: Number(stock),
+      proveedor: {
+        nombre: proveedorNombre,
+        ciudad: proveedorCiudad,
+      },
     });
 
     alert("Producto registrado correctamente");
@@ -24,6 +30,8 @@ const ProductoForm = () => {
     setCategoria("");
     setPrecio("");
     setStock("");
+    setProveedorNombre("");
+    setProveedorCiudad("");
   };
 
   return (
@@ -71,9 +79,32 @@ const ProductoForm = () => {
               required
             />
           </div>
+
+          <div className="form-group">
+            <label>Proveedor</label>
+            <input
+              type="text"
+              value={proveedorNombre}
+              onChange={(e) => setProveedorNombre(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Ciudad</label>
+            <input
+              type="text"
+              value={proveedorCiudad}
+              onChange={(e) => setProveedorCiudad(e.target.value)}
+              required
+            />
+          </div>
         </div>
 
-        <button type="submit" className="btn-guardar">
+        <button
+          type="submit"
+          className="btn-guardar"
+        >
           Guardar Producto
         </button>
       </form>

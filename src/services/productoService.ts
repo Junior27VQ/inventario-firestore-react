@@ -9,6 +9,10 @@ export interface Producto {
   categoria: string;
   precio: number;
   stock: number;
+  proveedor: {
+    nombre: string;
+    ciudad: string;
+  };
 }
 
 export const crearProducto = async (producto: Producto) => {
